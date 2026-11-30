@@ -63,6 +63,17 @@ jobs:
           done
           exit $status
 
+      - name: Диагностика исходных фрагментов ДЗ2
+        run: make -C hw2 TSAN_CC=clang-${LLVM_VER} hunt-tsan
+      - name: Сохранить результаты диагностики
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw2-hunt-tsan
+          path: |
+            hw2/results/hunt_tsan.csv
+            hw2/results/hunt_tsan.log
+
   check-report:
     name: Комплектность отчётов
     runs-on: ubuntu-24.04
