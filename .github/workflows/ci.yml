@@ -73,6 +73,8 @@ jobs:
           path: |
             hw2/results/hunt_tsan.csv
             hw2/results/hunt_tsan.log
+            hw2/results/hunt7_team_tsan.csv
+            hw2/results/hunt7_team_tsan.log
 
   check-report:
     name: Комплектность отчётов

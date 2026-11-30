@@ -1,0 +1,274 @@
+GitHub Actions 46470804644, Clang 18 + Archer. Первые отчёты о гонках.
+
+
+===== hunt1, threads=2, N=2048, rep=1 =====
+/usr/bin/llvm-symbolizer-18: error: '[stack]': No such file or directory
+==================
+WARNING: ThreadSanitizer: data race (pid=2832)
+  Write of size 8 at 0x7ffd5f969358 by thread T1:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:26:11 (hunt1_tsan+0xdf000) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:24:5 (hunt1_tsan+0xdf000)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:24:5 (hunt1_tsan+0xded4a) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+
+  Previous write of size 8 at 0x7ffd5f969358 by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:26:11 (hunt1_tsan+0xdf000) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:24:5 (hunt1_tsan+0xdf000)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:24:5 (hunt1_tsan+0xded4a) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+
+  Location is stack of main thread.
+
+  Location is global '??' at 0x7ffd5f94a000 ([stack]+0x1f358)
+
+  Thread T1 (tid=2834, running) created by main thread at:
+    #0 pthread_create <null> (hunt1_tsan+0x6066f) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:26:11 in main.omp_outlined_debug__
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2832)
+  Write of size 8 at 0x7ffd5f969350 by thread T1:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:27:12 (hunt1_tsan+0xdf056) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:24:5 (hunt1_tsan+0xdf056)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:24:5 (hunt1_tsan+0xded4a) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+
+  Previous write of size 8 at 0x7ffd5f969350 by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:27:12 (hunt1_tsan+0xdf056) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:24:5 (hunt1_tsan+0xdf056)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:24:5 (hunt1_tsan+0xded4a) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+
+  Location is stack of main thread.
+
+  Location is global '??' at 0x7ffd5f94a000 ([stack]+0x1f350)
+
+  Thread T1 (tid=2834, running) created by main thread at:
+    #0 pthread_create <null> (hunt1_tsan+0x6066f) (BuildId: a8d6e232b2be6ad3cce9f93e1d3d0b859fab264c)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt1.c:27:12 in main.omp_outlined_debug__
+==================
+I = 0.090009235156280
+RESULT 0.090009235156280
+TIME 0.156077
+ThreadSanitizer: reported 2 warnings
+
+===== hunt4, threads=2, N=2048, rep=1 =====
+/usr/bin/llvm-symbolizer-18: error: '[stack]': No such file or directory
+==================
+WARNING: ThreadSanitizer: data race (pid=3092)
+  Read of size 8 at 0x7ffef2feb290 by thread T1:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:33:21 (hunt4_tsan+0xdf007) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xdf007)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xded93) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+
+  Previous write of size 8 at 0x7ffef2feb290 by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:29:18 (hunt4_tsan+0xdeeff) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xdeeff)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xded93) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+
+  Location is stack of main thread.
+
+  Location is global '??' at 0x7ffef2fcb000 ([stack]+0x20290)
+
+  Thread T1 (tid=3094, running) created by main thread at:
+    #0 pthread_create <null> (hunt4_tsan+0x6066f) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:33:21 in main.omp_outlined_debug__
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=3092)
+  Write of size 8 at 0x72a000002000 by thread T1:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:33:18 (hunt4_tsan+0xdf01e) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xdf01e)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xded93) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+
+  Previous read of size 8 at 0x72a000002000 by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:28:47 (hunt4_tsan+0xdeecd) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xdeecd)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xded93) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+
+  Location is heap block of size 16384 at 0x72a000000000 allocated by main thread:
+    #0 malloc <null> (hunt4_tsan+0x5ecc0) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+    #1 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:18:17 (hunt4_tsan+0xdecbe) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+
+  Thread T1 (tid=3094, running) created by main thread at:
+    #0 pthread_create <null> (hunt4_tsan+0x6066f) (BuildId: d066c202f2635fa7e03bfefaa02be679253fc4df)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt4.c:33:18 in main.omp_outlined_debug__
+==================
+среднее после центрирования: -9.688e-15
+RESULT 0.0000000000
+TIME 0.218708
+ThreadSanitizer: reported 2 warnings
+
+===== hunt5, threads=2, N=2048, rep=1 =====
+==================
+WARNING: ThreadSanitizer: data race (pid=3210)
+  Read of size 8 at 0x72a000002000 by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:31:22 (hunt5_tsan+0xdf160) (BuildId: 478c191755503464ce3561240569a4f482033895)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf160)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: 478c191755503464ce3561240569a4f482033895)
+
+  Previous write of size 8 at 0x72a000002000 by thread T1:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:27:18 (hunt5_tsan+0xdf002) (BuildId: 478c191755503464ce3561240569a4f482033895)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf002)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: 478c191755503464ce3561240569a4f482033895)
+
+  Location is heap block of size 16384 at 0x72a000000000 allocated by main thread:
+    #0 malloc <null> (hunt5_tsan+0x5ecb0) (BuildId: 478c191755503464ce3561240569a4f482033895)
+    #1 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:20:17 (hunt5_tsan+0xdece8) (BuildId: 478c191755503464ce3561240569a4f482033895)
+
+  Thread T1 (tid=3212, running) created by main thread at:
+    #0 pthread_create <null> (hunt5_tsan+0x6065f) (BuildId: 478c191755503464ce3561240569a4f482033895)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:31:22 in main.omp_outlined_debug__
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=3210)
+  Read of size 8 at 0x72a000001ff8 by thread T1:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:31:33 (hunt5_tsan+0xdf175) (BuildId: 478c191755503464ce3561240569a4f482033895)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf175)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: 478c191755503464ce3561240569a4f482033895)
+
+  Previous write of size 8 at 0x72a000001ff8 by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:27:18 (hunt5_tsan+0xdf002) (BuildId: 478c191755503464ce3561240569a4f482033895)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf002)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: 478c191755503464ce3561240569a4f482033895)
+
+  Location is heap block of size 16384 at 0x72a000000000 allocated by main thread:
+    #0 malloc <null> (hunt5_tsan+0x5ecb0) (BuildId: 478c191755503464ce3561240569a4f482033895)
+    #1 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:20:17 (hunt5_tsan+0xdece8) (BuildId: 478c191755503464ce3561240569a4f482033895)
+
+  Thread T1 (tid=3212, running) created by main thread at:
+    #0 pthread_create <null> (hunt5_tsan+0x6065f) (BuildId: 478c191755503464ce3561240569a4f482033895)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt5.c:31:33 in main.omp_outlined_debug__
+==================
+max|f' - cos| = 3.978e-06
+RESULT 3.977521e-06
+TIME 0.030690
+ThreadSanitizer: reported 2 warnings
+
+===== hunt6, threads=2, N=2048, rep=1 =====
+==================
+WARNING: ThreadSanitizer: data race (pid=3310)
+  Read of size 8 at 0x72a000002000 by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:26:58 (hunt6_tsan+0xdf01a) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdf01a)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdedc7) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+
+  Previous write of size 8 at 0x72a000002000 by thread T1:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:26:18 (hunt6_tsan+0xdf03e) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdf03e)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdedc7) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+
+  Location is heap block of size 16384 at 0x72a000000000 allocated by main thread:
+    #0 malloc <null> (hunt6_tsan+0x5ec90) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+    #1 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:19:17 (hunt6_tsan+0xdecc3) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+
+  Thread T1 (tid=3312, running) created by main thread at:
+    #0 pthread_create <null> (hunt6_tsan+0x6063f) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:26:58 in main.omp_outlined_debug__
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=3310)
+  Write of size 8 at 0x72a000001ff8 by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:26:18 (hunt6_tsan+0xdf03e) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdf03e)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdedc7) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+
+  Previous read of size 8 at 0x72a000001ff8 by thread T1:
+    #0 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c (hunt6_tsan+0xdefbd) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+    #1 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdedc7) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+
+  Location is heap block of size 16384 at 0x72a000000000 allocated by main thread:
+    #0 malloc <null> (hunt6_tsan+0x5ec90) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+    #1 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:19:17 (hunt6_tsan+0xdecc3) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+
+  Thread T1 (tid=3312, running) created by main thread at:
+    #0 pthread_create <null> (hunt6_tsan+0x6063f) (BuildId: dd573dc2ef21486bfcb2481cd159a4dba4636c0f)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt6.c:26:18 in main.omp_outlined_debug__
+==================
+контрольная сумма 6.495272097376e+04
+RESULT 6.495272097376e+04
+TIME 0.031933
+ThreadSanitizer: reported 2 warnings
+
+===== hunt7, threads=2, N=2048, rep=1 =====
+/usr/bin/llvm-symbolizer-18: error: '[stack]': No such file or directory
+==================
+WARNING: ThreadSanitizer: data race (pid=3410)
+  Read of size 4 at 0x7ffe06e962ec by thread T1:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:35:21 (hunt7_tsan+0xdeee3) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:23:5 (hunt7_tsan+0xdeee3)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:23:5 (hunt7_tsan+0xded44) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+
+  Previous write of size 4 at 0x7ffe06e962ec by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:28:19 (hunt7_tsan+0xdee95) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:23:5 (hunt7_tsan+0xdee95)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:23:5 (hunt7_tsan+0xded44) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+
+  Location is stack of main thread.
+
+  Location is global '??' at 0x7ffe06e77000 ([stack]+0x1f2ec)
+
+  Thread T1 (tid=3412, running) created by main thread at:
+    #0 pthread_create <null> (hunt7_tsan+0x6065f) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:35:21 in main.omp_outlined_debug__
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=3410)
+  Read of size 8 at 0x72a000000000 by thread T1:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:38:47 (hunt7_tsan+0xdef17) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:23:5 (hunt7_tsan+0xdef17)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:23:5 (hunt7_tsan+0xded44) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+
+  Previous write of size 8 at 0x72a000000000 by main thread:
+    #0 main.omp_outlined_debug__ /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:27:50 (hunt7_tsan+0xdee75) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+    #1 main.omp_outlined /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:23:5 (hunt7_tsan+0xdee75)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:23:5 (hunt7_tsan+0xded44) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+
+  Location is heap block of size 16384 at 0x72a000000000 allocated by main thread:
+    #0 malloc <null> (hunt7_tsan+0x5ecb0) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+    #1 main /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:18:20 (hunt7_tsan+0xdecbf) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+
+  Thread T1 (tid=3412, running) created by main thread at:
+    #0 pthread_create <null> (hunt7_tsan+0x6065f) (BuildId: 2679daaeabe88f1edc4669784e4e5926bc5d7713)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/runner/work/openmp-course/openmp-course/hw2/src/hunt7.c:38:47 in main.omp_outlined_debug__
+==================
+сумма 2096128 (ожидалось 2096128)
+RESULT 2096128.0
+TIME 0.408442
+ThreadSanitizer: reported 2 warnings

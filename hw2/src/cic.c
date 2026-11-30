@@ -1,5 +1,4 @@
 /* cic.c — ДЗ2: перенос заряда частиц на сетку (Cloud-in-Cell), 1D и 2D.
- * СТАРТОВЫЙ КОД: реализуйте стратегии, помеченные TODO.
  *
  *   ./cic V method [N] [sigma]
  *     V      — номер варианта 1..17 (задаёт размерность, сетку, распределение)
@@ -137,8 +136,7 @@ static int dep_seq(const problem_t *P, double *rho)
     return 0;
 }
 
-/* 1. critical. TODO: parallel for по частицам; вклад частицы (deposit_one)
-   защитить критической секцией. Ожидайте, что это будет медленно. */
+/* Каждый вклад целиком защищён критической секцией. */
 static int dep_critical(const problem_t *P, double *rho)
 {
     #pragma omp parallel for default(none) shared(P, rho)
@@ -149,9 +147,7 @@ static int dep_critical(const problem_t *P, double *rho)
     return 0;
 }
 
-/* 2. atomic. TODO: parallel for по частицам; каждое из 2 (1D) или 4 (2D)
-   обновлений rho — отдельный #pragma omp atomic. Нельзя просто вызвать
-   deposit_one: внутри неё обновления не атомарные — разверните её код здесь. */
+/* Каждое обновление узла защищено отдельно. */
 static int dep_atomic(const problem_t *P, double *rho)
 {
     #pragma omp parallel for default(none) shared(P, rho)
@@ -159,10 +155,7 @@ static int dep_atomic(const problem_t *P, double *rho)
     return 0;
 }
 
-/* 3. Приватные сетки. TODO: у каждого потока своя копия сетки (P->ng узлов),
-   частицы раскладываются в неё без синхронизации, затем копии суммируются
-   в rho. Слияние тоже распараллельте (по узлам). Подумайте, сколько это
-   стоит памяти на вашем варианте и где копию лучше обнулять. */
+/* Поток раскладывает частицы в свою сетку. Слияние идёт по узлам. */
 static double scatter_time, merge_time;
 
 static int dep_private(const problem_t *P, double *rho)
@@ -196,9 +189,7 @@ static int dep_private(const problem_t *P, double *rho)
     return 0;
 }
 
-/* 4. Редукция по массиву (OpenMP 4.5). TODO: одна директива
-   parallel for с reduction(+ : rho[:ng]). Если на вашем варианте программа
-   падает с Segmentation fault — разберитесь почему (это вопрос защиты). */
+/* Редукция по секции массива. Большие копии требуют увеличенного стека. */
 static int dep_reduction(const problem_t *P, double *rho)
 {
     size_t ng = P->ng;
