@@ -1,10 +1,13 @@
-# ДЗ3
+# ДЗ3. Уравнение теплопроводности
 
-Скопируйте сюда содержимое `homework/hw3-*/starter/` из материалов курса (оно заменит этот Makefile и `src/`),
-затем следуйте тексту задания `homework/hw3-*/README.md`.
+Вариант 8. Для сборки и проверки из каталога ДЗ3 выполните `make all test`.
 
-Порядок работы:
-1. Прочитайте задание, заполните раздел «Прогноз» в `REPORT.md` и **закоммитьте** его: `git commit -m "ДЗ3: прогноз"`.
-2. Реализуйте, добейтесь `make test` и `make tsan` без ошибок.
-3. `make bench` → `results/*.csv`, `make plots` → `plots/*.png`. Закоммитьте и то и другое.
-4. Допишите `REPORT.md` и `SOURCES.md`, удалите из обоих строку `template:unfilled`, сделайте push и убедитесь, что CI зелёный.
+```sh
+./build/heat 8 conv 32
+./build/heat 8 stability
+OMP_NUM_THREADS=4 ./build/heat 8 B strong 50
+OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE make bench review-bench overhead THREADS=1,2,4,8,9,10
+make plots
+```
+
+`make tsan` использует Clang с libomp. Замеры, графики и аудит разобраны в [отчёте](REPORT.md).

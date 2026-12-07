@@ -69,12 +69,12 @@ def quartiles(xs):
     return q[0], q[2]
 
 
-def aggregate(rows, x, group_cols, spread):
+def aggregate(rows, x, group_cols, spread, value="time"):
     """-> OrderedDict[group_tuple] -> list of (xval, median, lo, hi, n)"""
     data = {}
     for r in rows:
         g = tuple(r[c] for c in group_cols)
-        data.setdefault(g, {}).setdefault(r[x], []).append(float(r["time"]))
+        data.setdefault(g, {}).setdefault(r[x], []).append(float(r[value]))
     out = OrderedDict()
     for g in sorted(data, key=lambda t: [sort_key(v) for v in t]):
         series = []
@@ -87,18 +87,14 @@ def aggregate(rows, x, group_cols, spread):
     return out
 
 
-def transform(series, kind, x):
+def transform(series, kind, x, baseline=None):
     """Время -> ускорение/эффективность относительно точки x=1 (или минимального x)."""
     if kind == "time":
         return series, None
-    base = None
-    for xv, med, lo, hi, n in series:
-        if str(xv) == "1":
-            base = med
-    base_x = "1"
-    if base is None:
-        xv, med, *_ = series[0]
-        base, base_x = med, xv
+    if baseline is None:
+        base_x, base, *_ = next((point for point in series if str(point[0]) == "1"), series[0])
+    else:
+        base_x, base = "1", baseline
     res = []
     for xv, med, lo, hi, n in series:
         s, s_lo, s_hi = base / med, base / hi, base / lo
@@ -115,15 +111,15 @@ def group_name(cols, g):
     return ", ".join(f"{c}={v}" for c, v in zip(cols, g))
 
 
-def print_table(agg, kind, x, group_cols):
+def print_table(agg, kind, x, group_cols, title=None, baseline=None):
     xs = sorted({xv for s in agg.values() for xv, *_ in s}, key=sort_key)
-    title = {"time": "медиана времени, с", "speedup": "ускорение", "efficiency": "эффективность"}[kind]
+    title = title or {"time": "медиана времени, с", "speedup": "ускорение", "efficiency": "эффективность"}[kind]
     head = ["—" if not group_cols else " / ".join(group_cols)] + [f"{x}={v}" for v in xs]
     print(f"<!-- {title} -->")
     print("| " + " | ".join(head) + " |")
     print("|" + "---|" * len(head))
     for g, series in agg.items():
-        tr, _ = transform(series, kind, x)
+        tr, _ = transform(series, kind, x, baseline)
         d = {xv: v for xv, v, *_ in tr}
         cells = []
         for xv in xs:
@@ -138,6 +134,9 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("csv")
     ap.add_argument("--kind", choices=["time", "speedup", "efficiency"], default="time")
+    ap.add_argument("--value", choices=["time", "result"], default="time")
+    ap.add_argument("--baseline-time", type=float, help="единое базовое время в секундах")
+    ap.add_argument("--ylabel", default=None)
     ap.add_argument("--x", default="threads", help="столбец по оси X (threads)")
     ap.add_argument("--group", action="append", default=[],
                     help="столбец, по которому строятся отдельные кривые (можно несколько раз)")
@@ -175,10 +174,10 @@ def main():
         print(f"plot.py: столбцы {', '.join(varying)} тоже меняются — строю для них отдельные кривые "
               f"(или отфильтруйте через --filter)", file=sys.stderr)
 
-    agg = aggregate(rows, args.x, group_cols, args.spread)
+    agg = aggregate(rows, args.x, group_cols, args.spread, args.value)
 
     if args.table:
-        print_table(agg, args.kind, args.x, group_cols)
+        print_table(agg, args.kind, args.x, group_cols, args.ylabel, args.baseline_time)
         return
 
     import matplotlib
@@ -190,7 +189,7 @@ def main():
     max_x = 0
     base_note = None
     for g, series in agg.items():
-        tr, base_x = transform(series, args.kind, args.x)
+        tr, base_x = transform(series, args.kind, args.x, args.baseline_time)
         if base_x is not None and base_x != "1":
             base_note = base_x
         xs = [num(xv) if numeric_x else str(xv) for xv, *_ in tr]
@@ -213,7 +212,7 @@ def main():
         ax.set_ylim(bottom=0)
 
     ax.set_xlabel(args.xlabel or X_LABEL.get(args.x, args.x))
-    ax.set_ylabel(KIND_LABEL[args.kind])
+    ax.set_ylabel(args.ylabel or KIND_LABEL[args.kind])
     if numeric_x and args.x == "threads":
         ticks = sorted({num(xv) for s in agg.values() for xv, *_ in s})
         ax.set_xticks(ticks)

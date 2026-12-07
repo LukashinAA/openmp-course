@@ -1,0 +1,44 @@
+{
+  "created": "2026-12-07T23:20:56",
+  "hostname": "MacBook-Air-Artemij.local",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "cpu_count_logical": 10,
+  "python": "3.14.0",
+  "cmd": "./build/heat 8 {method} 128 5000",
+  "threads": [
+    1,
+    2,
+    4,
+    8,
+    9,
+    10
+  ],
+  "set": {
+    "method": [
+      "A",
+      "B"
+    ]
+  },
+  "env_sweep": {},
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_DYNAMIC": "FALSE"
+  },
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/heat 8 {method} 128 5000",
+    "--threads",
+    "1,2,4,8,9,10",
+    "--set",
+    "method=A,B",
+    "--shuffle",
+    "--repeat",
+    "5",
+    "--out",
+    "results/small.csv"
+  ]
+}
